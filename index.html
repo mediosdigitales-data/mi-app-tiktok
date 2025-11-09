@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TikTok OAuth - Autorización Exitosa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            color: #333;
+        }
+        h1 {
+            color: #000;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .success {
+            background: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 18px;
+        }
+        .code-box {
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            word-break: break-all;
+            font-family: 'Courier New', monospace;
+        }
+        .code-label {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .instructions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            color: #856404;
+        }
+        .copy-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            width: 100%;
+        }
+        .copy-btn:hover {
+            background: #5568d3;
+        }
+        .copy-btn:active {
+            background: #4557b8;
+        }
+        #copyStatus {
+            margin-top: 10px;
+            text-align: center;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 ¡Autorización Exitosa!</h1>
+        
+        <div class="success">
+            ✓ Has autorizado correctamente la aplicación TikTok
+        </div>
+
+        <div class="instructions">
+            <strong>📋 Instrucciones:</strong><br>
+            1. Copia el código de abajo<br>
+            2. Pégalo en tu notebook/terminal Python<br>
+            3. Presiona Enter
+        </div>
+
+        <div class="code-label">🔑 Tu Código de Autorización:</div>
+        <div class="code-box" id="codeDisplay">
+            Cargando código...
+        </div>
+
+        <button class="copy-btn" onclick="copyCode()">
+            📋 Copiar Código
+        </button>
+        <div id="copyStatus"></div>
+
+        <div style="margin-top: 30px; padding: 15px; background: #e3f2fd; border-radius: 8px; color: #1565c0;">
+            <strong>💡 Nota:</strong> Este código expira rápidamente. Si no funciona, repite el proceso de autorización.
+        </div>
+    </div>
+
+    <script>
+        // Extraer el código de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const code = urlParams.get('code');
+        const state = urlParams.get('state');
+        const error = urlParams.get('error');
+
+        if (error) {
+            document.getElementById('codeDisplay').innerHTML = 
+                `<span style="color: red;">❌ Error: ${error}</span>`;
+        } else if (code) {
+            document.getElementById('codeDisplay').textContent = code;
+            if (state) {
+                document.getElementById('codeDisplay').innerHTML += 
+                    `<br><br><small style="color: #666;">Cuenta: ${state}</small>`;
+            }
+        } else {
+            document.getElementById('codeDisplay').innerHTML = 
+                '<span style="color: orange;">⚠️ No se encontró código en la URL</span>';
+        }
+
+        function copyCode() {
+            const code = document.getElementById('codeDisplay').textContent;
+            
+            // Limpiar el texto (solo el código, sin la parte de "Cuenta:")
+            const cleanCode = code.split('\n')[0].trim();
+            
+            navigator.clipboard.writeText(cleanCode).then(function() {
+                document.getElementById('copyStatus').textContent = '✅ ¡Código copiado!';
+                setTimeout(function() {
+                    document.getElementById('copyStatus').textContent = '';
+                }, 3000);
+            }, function(err) {
+                document.getElementById('copyStatus').textContent = '❌ Error al copiar';
+                document.getElementById('copyStatus').style.color = 'red';
+            });
+        }
+    </script>
+</body>
+</html>
